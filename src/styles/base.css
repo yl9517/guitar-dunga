@@ -1,0 +1,47 @@
+:root { color-scheme: light; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body { margin: 0; padding: 0; font: 14px -apple-system, BlinkMacSystemFont, sans-serif; background: #fff; color: #000; }
+img { max-width: 100%; }
+[hidden]:not([hidden=until-found i]) { display: none !important; }
+
+/* Layout: a workbench — the A4 sheet at left is selected bar by bar; a chord palette at right stamps chords into the selected bar and moves on. */
+:root {
+  --bg: #EEECE7;
+  --panel: #FBFAF7;
+  --fg: #1F1E1B;
+  --muted: #67635C;
+  --line: #DCD7CD;
+  --soft: #F2EFE9;
+  --accent: #2F4BA0;
+  --accent-soft: #E3E8F7;
+  --danger: #B42318;
+  --sel: #2F6FEB;
+  --shadow: 0 1px 2px rgba(40, 32, 20, .08), 0 8px 28px rgba(40, 32, 20, .10);
+  --ui: 'IBM Plex Sans KR', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --chord: 'Barlow', 'Arial Narrow', Arial, sans-serif;
+  --lyric: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --display: 'Gowun Batang', 'AppleMyungjo', 'Batang', serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #18181B; --panel: #212125; --fg: #ECEAE5; --muted: #A6A29A; --line: #36353B; --soft: #2A2A2F;
+    --accent: #9DB0F2; --accent-soft: #2B3350; --danger: #FF8A80; --sel: #6E9BFF;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #18181B; --panel: #212125; --fg: #ECEAE5; --muted: #A6A29A; --line: #36353B; --soft: #2A2A2F;
+  --accent: #9DB0F2; --accent-soft: #2B3350; --danger: #FF8A80; --sel: #6E9BFF;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--ui); font-size: 14px; }
+* { box-sizing: border-box; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
+.app { display: flex; flex-direction: column; min-height: 100%; }
